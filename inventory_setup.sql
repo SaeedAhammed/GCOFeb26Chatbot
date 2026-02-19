@@ -1,20 +1,23 @@
-BEGIN TRANSACTION;
-DROP TABLE IF EXISTS product_inventory;
-CREATE TABLE product_inventory (
+CREATE TABLE IF NOT EXISTS inventory (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    item_name TEXT NOT NULL,
+    product_name TEXT NOT NULL,
     size TEXT NOT NULL,
     stock_count INTEGER NOT NULL,
-    price_gbp DECIMAL(10, 2) NOT NULL
+    price REAL NOT NULL
 );
 
-INSERT INTO product_inventory (item_name, size, stock_count, price_gbp) VALUES
-('Waterproof Commuter Jacket', 'S', 5, 85.00),
-('Waterproof Commuter Jacket', 'M', 0, 85.00),
-('Waterproof Commuter Jacket', 'L', 12, 85.00),
-('Waterproof Commuter Jacket', 'XL', 3, 85.00),
-('Tech-Knit Hoodie', 'M', 10, 45.00),
-('Tech-Knit Hoodie', 'S', 0, 45.00),
+DELETE FROM inventory;
+
+INSERT INTO inventory (product_name, size, stock_count, price) VALUES
+('Waterproof Commuter Jacket', 'S', 5, 89.99),
+('Waterproof Commuter Jacket', 'M', 0, 89.99),
+('Waterproof Commuter Jacket', 'L', 2, 89.99),
+('Waterproof Commuter Jacket', 'XL', 3, 89.99),
+('Tech-Knit Hoodie', 'S', 8, 54.99),
+('Tech-Knit Hoodie', 'M', 10, 54.99),
+('Tech-Knit Hoodie', 'L', 6, 54.99),
+('Tech-Knit Hoodie', 'XL', 4, 54.99),
+('Dry-Fit Running Tee', 'S', 15, 25.00),
+('Dry-Fit Running Tee', 'M', 12, 25.00),
 ('Dry-Fit Running Tee', 'L', 20, 25.00),
-('Dry-Fit Running Tee', 'M', 15, 25.00);
-COMMIT;
+('Dry-Fit Running Tee', 'XL', 18, 25.00);
